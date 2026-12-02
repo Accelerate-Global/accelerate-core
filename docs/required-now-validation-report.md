@@ -159,10 +159,10 @@ Initial hosted checks surfaced real hosted-only drift:
 - Anon RPC execution denied: PASS (`42501 permission denied`).
 - Idempotency/retry: PASS (same user id returned on repeated calls, single `auth.users` and single `auth.identities` row).
 
-### Hosted Scenario Status Matrix (Mailbox-backed rerun, Blake@risencode.org)
+### Hosted Scenario Status Matrix (Mailbox-backed rerun, tester@example.org)
 
 1. hosted invited first-time onboarding: **BLOCKED**  
-   - `Blake@risencode.org` was already an existing hosted auth/app user, so this rerun followed returning-user branch by design.
+   - `tester@example.org` was already an existing hosted auth/app user, so this rerun followed returning-user branch by design.
 2. hosted returning-user login: **PASS**  
    - hosted `/login` send returned `303 -> /login?status=sent`; mailbox magic link was clicked; callback reached hosted deployment and session established.
 3. hosted callback/session finalization: **PASS**  
@@ -170,7 +170,7 @@ Initial hosted checks surfaced real hosted-only drift:
 4. hosted authenticated entry to `/app`: **PASS (route entry proven)**  
    - mailbox-backed click reached hosted `/app` and authenticated shell navigation (`/app`, `/app/datasets`, `/app/workspace`, `/app/profile`, `/app/admin`) with middleware protection intact.
 5. hosted ensure-user idempotency/retry behavior: **PASS**  
-   - repeated `public.ensure_invited_auth_user('Blake@risencode.org')` calls returned the same user id and did not increase `auth.users`/`auth.identities` counts.
+   - repeated `public.ensure_invited_auth_user('tester@example.org')` calls returned the same user id and did not increase `auth.users`/`auth.identities` counts.
 
 ### Additional Hosted Fix from Mailbox-backed Rerun
 
@@ -187,7 +187,7 @@ Fix captured in:
   - compatibility refresh of `handle_new_user`, `current_app_role`, and `is_admin` functions
   - not retained as a repo migration because the committed repo schema already matches the target contract
 
-### Mailbox-backed DB Proof Points (Blake@risencode.org)
+### Mailbox-backed DB Proof Points (tester@example.org)
 
 - `auth.users`: exactly 1 row (`last_sign_in_at` updated after callback click).
 - `auth.identities`: exactly 1 email identity row for the same `user_id`.
