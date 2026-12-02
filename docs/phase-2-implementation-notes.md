@@ -140,7 +140,7 @@ Hosted fixes applied minimally:
 - Tightened function ACL to service-role-only execution.
 - Kept those hosted repairs out of repo migration history because the committed repo schema already reflects the intended end state.
 
-Mailbox-backed hosted rerun (`Blake@risencode.org`) findings:
+Mailbox-backed hosted rerun (`tester@example.org`) findings:
 
 - Returning-user flow is now mailbox-proven:
   - hosted `/login` send returned `303 -> /login?status=sent`
@@ -158,7 +158,7 @@ Mailbox-backed hosted rerun (`Blake@risencode.org`) findings:
 
 Remaining proof caveat:
 
-- First-time invited onboarding is still pending hosted mailbox proof because `Blake@risencode.org` is an already-existing user in hosted auth; a fresh authorized mailbox (or custom SMTP flow) is required to fully close that scenario.
+- First-time invited onboarding is still pending hosted mailbox proof because `tester@example.org` is an already-existing user in hosted auth; a fresh authorized mailbox (or custom SMTP flow) is required to fully close that scenario.
 
 ### Hosted magic-link redirect landed on Vercel login (`vercel.com/login?next=/sso-api...`)
 
